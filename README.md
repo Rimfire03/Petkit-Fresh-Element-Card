@@ -101,6 +101,9 @@ device: e8f4df6a0bf836628288df28196dd3c7   # the only required option: your Petk
 # title: Fresh Element Solo                # optional
 # show_image: false                        # optional, compact card
 # image: /local/feeder.png                 # optional
+# manual_feed: collapsed                   # optional: shown | collapsed | hidden
+# manual_amounts: [10, 20]                 # optional, buttons to show (default: all)
+# manual_confirm: true                     # optional, ask before each manual feed
 # language: en                             # optional: en | fr | de | es | it | nl | pt
 ```
 
@@ -115,6 +118,9 @@ Use the visual editor to pick the device, no need to write its id.
 | `title` | string | device name | Card title |
 | `show_image` | boolean | `true` | `false` hides the picture: compact card |
 | `image` | string | model picture | URL or `/local/...` of your own picture |
+| `manual_feed` | `shown`, `collapsed`, `hidden` | `shown` | `collapsed` folds the manual feed row behind a Show button, `hidden` removes it |
+| `manual_amounts` | list | all | Manual feed buttons to show, for example `[10, 20]`. Values the feeder does not accept are ignored; 100 g must be listed to stay |
+| `manual_confirm` | boolean | `false` | Ask before each manual feed |
 | `show_camera` | boolean | `false` | Show a camera preview and open the camera dialog on tap |
 | `camera_entity` | entity id | auto | Camera to use if the feeder has multiple cameras or you want to select one manually |
 | `language` | `en`, `fr`, `de`, `es`, `it`, `nl`, `pt` | Home Assistant language | Forces the language |
@@ -184,6 +190,9 @@ device: e8f4df6a0bf836628288df28196dd3c7   # seule option requise : votre distri
 # title: Fresh Element Solo                # optionnel
 # show_image: false                        # optionnel, carte compacte
 # image: /local/distributeur.png           # optionnel
+# manual_feed: collapsed                   # optionnel : shown | collapsed | hidden
+# manual_amounts: [10, 20]                 # optionnel, boutons affichés (défaut : tous)
+# manual_confirm: true                     # optionnel, confirmation avant chaque distribution
 # language: fr                             # optionnel : en | fr | de | es | it | nl | pt
 ```
 
