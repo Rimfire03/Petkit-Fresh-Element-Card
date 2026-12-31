@@ -358,7 +358,7 @@ class PetkitFreshElementCard extends HTMLElement {
     this._edit = null; // schedule entry being edited / created
     this._showSettings = false;
     this._showSchedule = false; // schedule folded by default
-    this._showManual = false; // only used with manual_feed: collapsed
+    this._showManual = null; // null until tapped: open unless manual_feed: collapsed
     this._sig = "";
     this._sim = false; // dev builds only: actions are played locally, never sent
     this._simStates = {};
@@ -371,6 +371,7 @@ class PetkitFreshElementCard extends HTMLElement {
     if (!config) throw new Error("Invalid configuration");
     this._config = config; // `device` (recommended) or, legacy, `schedule` (the feeding schedule switch)
     this._mapSrc = null;
+    this._showManual = null;
     this._sig = "";
     this._render();
   }
@@ -703,8 +704,9 @@ class PetkitFreshElementCard extends HTMLElement {
     if (!keys.length) return "";
     const gpp = this._gpp(caps), single = keys.length === 1;
     const cancel = this._id("cancel_manual") ? `<button class="btn danger" data-a="cancel-feed">${this._l("cancel")}</button>` : "";
-    const fold = mode === "collapsed" ? `<button class="btn" data-a="toggle-manual">${this._l(this._showManual ? "hide" : "show")}</button>` : "";
-    if (fold && !this._showManual) // cancel stays reachable while the feeder is dispensing
+    const open = this._manualOpen();
+    const fold = `<button class="btn" data-a="toggle-manual">${this._l(open ? "hide" : "show")}</button>`;
+    if (!open) // cancel stays reachable while the feeder is dispensing
       return `<div class="section-title">${esc(single ? this._name(keys[0]) : this._t("n_manual"))} <span>${this._st("feeding")?.state === "on" ? cancel : ""} ${fold}</span></div>`;
     return keys.map((k, i) => {
       const vals = this._buttonValues(k);
@@ -714,6 +716,8 @@ class PetkitFreshElementCard extends HTMLElement {
       <div class="btn-row">${vals.map((v) => `<button class="btn${this._fed === `${k}|${v}` ? " on" : ""}" data-a="feed" data-k="${k}" data-v="${v}">${v}${unit}</button>`).join("")}${i === keys.length - 1 ? cancel : ""}</div>`;
     }).join("");
   }
+
+  _manualOpen() { return this._showManual ?? this._config.manual_feed !== "collapsed"; }
 
   // buttons offered for one hopper: what the device accepts, narrowed by manual_amounts
   _buttonValues(key) {
@@ -833,7 +837,7 @@ class PetkitFreshElementCard extends HTMLElement {
       case "cancel-feed": this._abortFeed = true; this._press("cancel_manual"); break;
       case "toggle-global": this._call("switch", "toggle", { entity_id: this._id("schedule") }); break;
       case "sim-toggle": this._setSim(!this._sim); break;
-      case "toggle-manual": this._showManual = !this._showManual; this._render(); break;
+      case "toggle-manual": this._showManual = !this._manualOpen(); this._render(); break;
       case "toggle-schedule": this._showSchedule = !this._showSchedule; this._edit = null; this._render(); break;
       case "toggle-settings": this._showSettings = !this._showSettings; this._render(); break;
       case "toggle": this._call("switch", "toggle", { entity_id: this._id(k) }); break;

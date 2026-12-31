@@ -118,7 +118,7 @@ Use the visual editor to pick the device, no need to write its id.
 | `title` | string | device name | Card title |
 | `show_image` | boolean | `true` | `false` hides the picture: compact card |
 | `image` | string | model picture | URL or `/local/...` of your own picture |
-| `manual_feed` | `shown`, `collapsed`, `hidden` | `shown` | `collapsed` folds the manual feed row behind a Show button, `hidden` removes it |
+| `manual_feed` | `shown`, `collapsed`, `hidden` | `shown` | The row has a Show/Hide button. `collapsed` starts it folded, `hidden` removes it |
 | `manual_amounts` | list | all | Manual feed buttons to show, for example `[10, 20]`. Values the feeder does not accept are ignored; 100 g must be listed to stay |
 | `manual_confirm` | boolean | `false` | Ask before each manual feed |
 | `show_camera` | boolean | `false` | Show a camera preview and open the camera dialog on tap |
